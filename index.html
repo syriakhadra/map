@@ -20,8 +20,8 @@ h1{font-size:1.45rem;margin:.2em 0 .1em;line-height:1.3}
 svg{display:block;width:100%;height:auto}
 path{stroke:var(--card);stroke-width:1.1;stroke-linejoin:round;cursor:pointer;transition:fill .2s}
 path.n{fill:var(--none)} path.g{fill:var(--gov)} path.d{fill:var(--dist)}
-:root{--r0:#b5651d;--r1:#ddb07a;--r2:#f1e3b3;--r3:#8fc3e0;--r4:#2f7fb8}
-@media (prefers-color-scheme:dark){:root{--r0:#a85a1a;--r1:#b8925f;--r2:#77705c;--r3:#5e9fc4;--r4:#8cc4ee}}
+:root{--r0:#b5651d;--r1:#ddb07a;--r2:#c3cd8c;--r3:#8fc3e0;--r4:#2f7fb8;--rnd:#5f645e}
+@media (prefers-color-scheme:dark){:root{--r0:#a85a1a;--r1:#b8925f;--r2:#6c7a45;--r3:#5e9fc4;--r4:#8cc4ee;--rnd:#9aa098}}
 [hidden]{display:none!important}
 :root{--c0:#1f6b3a;--c1:#3f9a55;--c2:#8cc78f;--c3:#d4ebcd}
 @media (prefers-color-scheme:dark){:root{--c0:#9be08f;--c1:#5fae5f;--c2:#3d7a43;--c3:#2c4a30}}
@@ -40,7 +40,7 @@ path.hit{fill:none;stroke:transparent;stroke-width:20}
 .spr{fill:var(--riv);stroke:var(--card);stroke-width:3;pointer-events:none}.mtn{fill:var(--mtn);stroke:var(--card);stroke-width:2.5;pointer-events:none}.spr.on,.mtn.on{fill:var(--hi)}
 circle.hitc{fill:transparent;cursor:pointer}circle.hitc:focus{outline:none;stroke:var(--ink);stroke-width:2.5}
 .lbl.sm{font-size:24px}
-path.r0{fill:var(--r0)}path.r1{fill:var(--r1)}path.r2{fill:var(--r2)}path.r3{fill:var(--r3)}path.r4{fill:var(--r4)}path.rx{fill:var(--none)}
+path.r0{fill:var(--r0)}path.r1{fill:var(--r1)}path.r2{fill:var(--r2)}path.r3{fill:var(--r3)}path.r4{fill:var(--r4)}path.rx{fill:var(--none)}path.rnd{fill:var(--rnd)}.legend .knd{background:var(--rnd)}
 .big{font-size:1.6rem;font-weight:800;margin:.1em 0}
 .note{font-size:.82rem;color:var(--mute);background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:8px}
 path.sel{fill:var(--hi)!important}
@@ -119,7 +119,9 @@ footer a{color:inherit}
 </div>
 <div class="legend" id="legR" hidden>
 <span style="width:100%">الأمطار من 1 أيلول حتى 10 كانون الأول 2026، مقارنةً بالمعدّل:</span>
-<span><i class="k0"></i>أقل من 60%</span><span><i class="k1"></i>60–85%</span><span><i class="k2"></i>قريبة من المعدّل</span><span><i class="k3"></i>115–150%</span><span><i class="k4"></i>أكثر من 150%</span><span><i class="kx"></i>لا بيانات</span>
+<span><i class="k0"></i>أقل من 60%</span><span><i class="k1"></i>60–85%</span><span><i class="k2"></i>قريبة من المعدّل</span><span><i class="k3"></i>115–150%</span><span><i class="k4"></i>أكثر من 150%</span><span><i class="knd"></i>لا بيانات</span>
+<span style="width:100%">✱ الساحل والشمال الغربي وريف حمص الغربي والقنيطرة وجبل الشيخ: تصنيف معدّل بمراجعة خبير المبادرة، استناداً إلى قراءات محطات الرصد. اضغط على المنطقة للتفاصيل.</span>
+<span style="width:100%">بقية المناطق تقدير من الأقمار الصناعية (CHIRPS). البيانات تنتهي في 10 كانون الأول 2026، قبل منخفض 10–12 كانون الأول.</span>
 </div>
 <div class="legend" id="legC" hidden></div>
 <div class="legend" id="legX" hidden></div>
@@ -204,12 +206,15 @@ const govName={};GEO.G.forEach(g=>govName[g.id]=g.ar);
 function statusD(x){if(x.id in byD)return['d',byD[x.id]];if(x.gov in byG)return['g',byG[x.gov]];return['n',-1]}
 function statusG(x){const ds=GEO.D.filter(d=>d.gov===x.id&&d.id in byD);if(ds.length)return['d',byD[ds[0].id],ds];if(x.id in byG)return['g',byG[x.id],[]];return['n',-1,[]]}
 function rv(x){return (level==='D'?RAIN.D:RAIN.G)[x.id]}
-function rcls(v){if(!v)return'rx';const q=100*v[0]/v[1];return q<60?'r0':q<85?'r1':q<=115?'r2':q<=150?'r3':'r4'}
+const RFIX={D:{'Lattakia':'r3','Jablah':'r3','Al-Haffa':'r3','Al-Qardaha':'r3','Tartous':'r3','Banyas':'r3','Safita':'r3','Dreikish':'r3','Sheikh Badr':'r3','Idleb':'r3',"Al Ma'ra":'r3','Harim':'r3','Jisr-Ash-Shugur':'r3','Ariha':'r3','Jebel Saman':'r3','Afrin':'r3',"A'zaz":'r3','Tall Kalakh':'r3','Al-Qusayr':'r3','Quneitra':'r2','Al Fiq':'r2','Qatana':'r2'},G:{'SYR-LA':'r3','SYR-TA':'r3','SYR-ID':'r3','SYR-QU':'r2'}};
+const RLAB={r2:'قريبة من المعدّل',r3:'أعلى من المعدّل (115–150%)'};
+function rfix(x){return (level==='D'?RFIX.D:RFIX.G)[x.id]}
+function rcls(v){if(!v)return'rnd';const q=100*v[0]/v[1];return q<60?'r0':q<85?'r1':q<=115?'r2':q<=150?'r3':'r4'}
 function draw(){
  svg.textContent='';const items=level==='D'?GEO.D:GEO.G;
  items.forEach(x=>{
   const p=document.createElementNS(NS,'path');p.setAttribute('d',x.d);
-  const st=level==='D'?statusD(x):statusG(x);p.setAttribute('class',(layer==='R'?rcls(rv(x)):layer==='B'?bcls(x):TREES[layer]?tcls(x):NAT[layer]?'n':CROPS[layer]?(cindex(x)<0?'rx':'c'+cindex(x)):st[0])+(x.id===selId?' sel':''));
+  const st=level==='D'?statusD(x):statusG(x);p.setAttribute('class',(layer==='R'?(rfix(x)||rcls(rv(x))):layer==='B'?bcls(x):TREES[layer]?tcls(x):NAT[layer]?'n':CROPS[layer]?(cindex(x)<0?'rx':'c'+cindex(x)):st[0])+(x.id===selId?' sel':''));
   p.setAttribute('tabindex','0');p.setAttribute('role','button');
   const t=document.createElementNS(NS,'title');t.textContent=x.ar;p.appendChild(t);
   p.onclick=()=>pick(x);p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(x)}};
@@ -227,9 +232,10 @@ function card(i,title,sub){
  info.innerHTML='<h2>'+esc(s.name)+'</h2><p class="sub">'+esc(s.gov)+'</p><p>'+esc(s.fact)+'</p><p class="src">المصدر: '+(s.url?'<a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.src)+'</a>':esc(s.src))+'</p><span class="stamp">⏳ تحتاج مراجعة خبير</span>';
 }
 function rainCard(x){const v=rv(x);const nm=level==='D'?x.ar:'محافظة '+x.ar;const sub=level==='D'?'محافظة '+govName[x.gov]:'متوسط المحافظة';
- if(!v){info.innerHTML='<h2>'+esc(nm)+'</h2><p class="sub">'+esc(sub)+'</p><p>لا توجد بيانات أمطار لهذه المنطقة في مصدر WFP.</p>';return}
+ const fx=rfix(x);const exp=fx?'<p class="note"><b>✱ تصنيف معدّل: '+RLAB[fx]+'</b>، بمراجعة خبير المبادرة (21 كانون الأول 2026)، استناداً إلى هطولات سجّلتها محطات الرصد خلال الفترة، مثل 96 ملم في وادي/اللاذقية، و97 ملم في الناصرة/حمص، و109 ملم في حضر بعد عاصفة 7 كانون الأول.</p>':'';
+ if(!v){info.innerHTML='<h2>'+esc(nm)+'</h2><p class="sub">'+esc(sub)+'</p><p>لا توجد بيانات أمطار لهذه المنطقة في مصدر WFP.</p>'+exp;return}
  const q=Math.round(100*v[0]/v[1]);const w=q<85?'أقل من المعدّل':q<=115?'قريبة من المعدّل':'أكثر من المعدّل';
- info.innerHTML='<h2>'+esc(nm)+'</h2><p class="sub">'+esc(sub)+' · من 1 أيلول حتى 10 كانون الأول 2026</p><p class="big">'+q+'% من المعدّل</p><p>أمطرت نحو <b>'+v[0]+' ملم</b>، والمعدّل لهذه الفترة نحو '+v[1]+' ملم. الأمطار هنا '+w+'.</p><p class="src">المصدر: <a href="https://data.humdata.org/dataset/syr-rainfall-subnational" target="_blank" rel="noopener">WFP عبر HDX</a>، تحديث 15 كانون الأول 2026</p><p class="note">تقدير من الأقمار الصناعية، لا قياس من محطة. أثر هذه الأرقام على مواعيد الزراعة: ⏳ تحتاج مراجعة خبير.</p>'}
+ info.innerHTML='<h2>'+esc(nm)+'</h2><p class="sub">'+esc(sub)+' · من 1 أيلول حتى 10 كانون الأول 2026</p>'+(fx?exp+'<p class="sub">تقدير الأقمار الصناعية للمنطقة:</p>':'')+'<p class="big">'+q+'% من المعدّل</p><p>أمطرت نحو <b>'+v[0]+' ملم</b>، والمعدّل لهذه الفترة نحو '+v[1]+' ملم. الأمطار هنا '+w+'.</p><p class="src">المصدر: <a href="https://data.humdata.org/dataset/syr-rainfall-subnational" target="_blank" rel="noopener">WFP عبر HDX</a>، تحديث 15 كانون الأول 2026</p><p class="note">تقدير من الأقمار الصناعية، لا قياس من محطة. أثر هذه الأرقام على مواعيد الزراعة: ⏳ تحتاج مراجعة خبير.</p>'}
 function pick(x){
  if(NAT[layer]){info.innerHTML='<p class="sub">اضغط على '+(layer==='N'?'نهر':'علامة')+' على الخريطة.</p>';return}
  selId=x.id;draw();if(layer==='B'){badCard(x);return}if(TREES[layer]){treeCard(x);return}if(layer==='R'){rainCard(x);return}if(CROPS[layer]){cropCard(x);return}
