@@ -72,6 +72,15 @@ footer a{color:inherit}
 #hint.off{display:none}
 @keyframes hp{50%{transform:translateX(-50%) translateY(4px)}}
 @media (prefers-reduced-motion:reduce){#hint{animation:none}}
+.layers{margin:10px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;}
+.tabs button{border:0;background:none;color:var(--mute);font:inherit;font-size:.85rem;font-weight:700;padding:8px 0;border-radius:9px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:inset 0 -3px var(--dist)}
+.layers .grp{margin:0}
+.layers .seg.row{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border:0;padding:0;background:none}
+.layers .seg.row button{border:1px solid var(--line);font-size:.82rem;padding:6px 2px;min-height:40px;line-height:1.3;white-space:normal}
+.layers .seg.row button[aria-pressed=true]{border-color:var(--dist)}
+.layers .grp:not([hidden]){border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
 footer details summary{cursor:pointer;font-weight:700;padding:8px 0;font-size:.85rem}
 footer details[open] summary{margin-bottom:4px}
 </style>
@@ -81,38 +90,6 @@ footer details[open] summary{margin-bottom:4px}
 <h1 id="h1">أين ينمو السنديان في سوريا؟</h1>
 <p class="lead" id="lead">خريطة لما وثّقته مصادرنا حتى الآن. اضغط على أي منطقة لترى ما نعرفه عنها.</p>
 
-<div class="layers" role="group" aria-label="الطبقة">
-<div class="grp"><span class="gl">الطقس</span><div class="seg row">
-<button id="lR" aria-pressed="true">🌧️ أمطار الموسم</button>
-</div></div>
-<div class="grp"><span class="gl">الأشجار والشجيرات</span><div class="seg row">
-<button id="lO" aria-pressed="false">🌳 السنديان</button>
-<button id="lT" aria-pressed="false">🌲 الصنوبر البروتي</button>
-<button id="lK" aria-pressed="false">🫘 الخرنوب</button>
-<button id="lH" aria-pressed="false">🍃 الغار</button>
-<button id="lA" aria-pressed="false">🌿 البطم الأطلسي</button>
-<button id="lJ" aria-pressed="false">🌲 الصنوبر الحلبي</button>
-<button id="lE" aria-pressed="false">🌳 الحور الفراتي</button>
-<button id="lX" aria-pressed="false">🪴 الطرفاء</button>
-<button id="lQ" aria-pressed="false">🌱 الرغل</button>
-</div></div>
-<div class="grp"><span class="gl">الزراعة</span><div class="seg row">
-<button id="lV" aria-pressed="false">🫒 الزيتون</button>
-<button id="lP" aria-pressed="false">🌰 الفستق الحلبي</button>
-<button id="lW" aria-pressed="false">🌾 القمح</button>
-<button id="lC" aria-pressed="false">☁️ القطن</button>
-<button id="lY" aria-pressed="false">🍎 التفاح</button>
-<button id="lZ" aria-pressed="false">🍊 الحمضيات</button>
-</div></div>
-<div class="grp"><span class="gl">الطبيعة</span><div class="seg row">
-<button id="lN" aria-pressed="false">🏞️ الأنهار</button>
-<button id="lS" aria-pressed="false">💧 الينابيع</button>
-<button id="lF" aria-pressed="false">🌊 الشلالات</button>
-<button id="lM" aria-pressed="false">⛰️ الجبال</button>
-<button id="lB" aria-pressed="false">🐪 البادية</button>
-</div></div>
-</div>
-<p class="gl" style="margin:12px 2px 4px">مستوى الخريطة</p>
 <div class="seg" role="group" aria-label="مستوى الخريطة">
 <button id="bD" aria-pressed="true">المناطق (61)</button>
 <button id="bG" aria-pressed="false">المحافظات (14)</button>
@@ -135,6 +112,40 @@ footer details[open] summary{margin-bottom:4px}
 <div class="legend" id="legX" hidden></div>
 </div>
 
+<div class="layers" role="group" aria-label="اختر ماذا تعرض الخريطة">
+<div class="tabs" id="tabs"><button>🌧️ الأمطار</button><button>🌳 الأشجار</button><button>🌾 الزراعة</button><button>🏞️ الطبيعة</button></div>
+<div class="grp"><div class="seg row">
+<button id="lR" aria-pressed="true">🌧️ أمطار الموسم</button>
+</div></div>
+<div class="grp"><div class="seg row">
+<button id="lO" aria-pressed="false">🌳 السنديان</button>
+<button id="lT" aria-pressed="false">🌲 الصنوبر البروتي</button>
+<button id="lK" aria-pressed="false">🫘 الخرنوب</button>
+<button id="lH" aria-pressed="false">🍃 الغار</button>
+<button id="lA" aria-pressed="false">🌿 البطم الأطلسي</button>
+<button id="lJ" aria-pressed="false">🌲 الصنوبر الحلبي</button>
+<button id="lE" aria-pressed="false">🌳 الحور الفراتي</button>
+<button id="lX" aria-pressed="false">🪴 الطرفاء</button>
+<button id="lQ" aria-pressed="false">🌱 الرغل</button>
+</div></div>
+<div class="grp"><div class="seg row">
+<button id="lV" aria-pressed="false">🫒 الزيتون</button>
+<button id="lP" aria-pressed="false">🌰 الفستق الحلبي</button>
+<button id="lW" aria-pressed="false">🌾 القمح</button>
+<button id="lC" aria-pressed="false">☁️ القطن</button>
+<button id="lY" aria-pressed="false">🍎 التفاح</button>
+<button id="lZ" aria-pressed="false">🍊 الحمضيات</button>
+<button id="lU" aria-pressed="false">🥔 البطاطا</button>
+<button id="lI" aria-pressed="false">🍅 البندورة</button>
+</div></div>
+<div class="grp"><div class="seg row">
+<button id="lN" aria-pressed="false">🏞️ الأنهار</button>
+<button id="lS" aria-pressed="false">💧 الينابيع</button>
+<button id="lF" aria-pressed="false">🌊 الشلالات</button>
+<button id="lM" aria-pressed="false">⛰️ الجبال</button>
+<button id="lB" aria-pressed="false">🐪 البادية</button>
+</div></div>
+</div>
 <div class="info" id="info" aria-live="polite"><p class="sub">اختر منطقة على الخريطة.</p></div>
 
 <div id="oakList"><h3>المواقع الموثّقة</h3>
@@ -148,12 +159,12 @@ footer details[open] summary{margin-bottom:4px}
 <footer>
 <details><summary>المصادر والشكر</summary>
 <p>الأمطار: برنامج الأغذية العالمي (WFP)، «مؤشرات الأمطار على المستوى دون الوطني»، من بيانات الأقمار الصناعية CHIRPS، عبر <a href="https://data.humdata.org/dataset/syr-rainfall-subnational">HDX</a>، رخصة CC BY. تحديث المصدر: 15 كانون الأول 2026. آخر 40 يوماً أرقام أولية قد تتغيّر. منطقة بانياس غير موجودة في بيانات WFP.</p>
-<p>الزيتون والفستق الحلبي والقمح والقطن: أرقام وزارة الزراعة السورية كما نقلتها سانا ووسائل الإعلام بين تموز وتشرين الثاني 2026، وهي تقديرات أولية قد تتغيّر. القمح معروض بنسبة كل محافظة من الإنتاج، لأن الوزارة لم تنشر المساحة حسب المحافظة. مصدر كل رقم مذكور في بطاقته.</p>
+<p>الزيتون والفستق الحلبي والقمح والقطن والبطاطا والبندورة: أرقام وزارة الزراعة ومديرياتها كما نقلتها سانا ووسائل الإعلام بين تموز وتشرين الثاني 2026، وهي تقديرات أولية قد تتغيّر. القمح معروض بنسبة كل محافظة من الإنتاج، لأن الوزارة لم تنشر المساحة حسب المحافظة. مصدر كل رقم مذكور في بطاقته.</p>
 <p>الأنهار: مساراتها من OpenStreetMap عبر HDX (رخصة ODbL)، مبسّطة للعرض، وقد ينقص منها ما لم يُرسم بعد. الينابيع والشلالات والجبال: مواقعها ومعلوماتها من Wikipedia والمعرفة، والمصدر مذكور في كل بطاقة. البادية: المعدّل السنوي للأمطار في كل منطقة من بيانات WFP، وحدّ 200 ملم من FAO.</p>
 <p>حدود المحافظات والمناطق: United Nations Cartographic Section و OCHA، عبر geoBoundaries، رخصة CC BY 3.0 IGO. بيانات عام 2017، فقد لا تظهر فيها التقسيمات الإدارية الأحدث. الحدود للتوضيح فقط.</p>
 <p><b>شكر للمساحة السورية:</b> فكرة هذه الخريطة وتصميمها مستوحيان من <a href="https://syrian.zone/atlas">أطلس سوريا</a> في <a href="https://syrian.zone">المساحة السورية</a>، وهي مبادرة مجتمعية سورية مفتوحة المصدر. لم ننسخ بياناتهم ولا كودهم، بل أخذنا البيانات من مصادرها الأصلية المفتوحة (OCHA وWFP وOpenStreetMap)، كما يفعلون هم. نرحب بالتعاون معهم، وكودنا مفتوح لهم ولكل السوريين على <a href="https://github.com/syriakhadra/map">GitHub</a>.</p>
 </details>
-<p>سوريا خضرا · نسخة تجريبية · 20 كانون الأول 2026</p>
+<p>سوريا خضرا · نسخة تجريبية · 25 كانون الأول 2026</p>
 </footer>
 </main>
 <script src="nat.js"></script>
@@ -187,6 +198,15 @@ Y:{t:'أين يُزرع التفاح في سوريا؟',lead:'المحافظات
  cls:{'SYR-SU':0,'SYR-RD':0,'SYR-HI':0},keys:['من المحافظات الرئيسية للتفاح'],nokey:'غير مذكورة',empty:'التقرير لا يذكر هذه المحافظة بين المحافظات الرئيسية للتفاح.',
  total:'تغطي بساتين التفاح في سوريا نحو 51 ألف هكتار، فيها نحو 16 مليون شجرة.',
  srcs:[['تقرير وزارة الزراعة 2025 عبر Arab News','https://www.arabnews.pk/middle-east/syrias-218-million-fruit-trees-face-challenges-from-drought-and-climate-change-3006487']]},
+U:{t:'أين تُزرع البطاطا في سوريا؟',lead:'نصيب المحافظات الأولى من المساحة المزروعة بالبطاطا في 2026، حسب وزارة الزراعة.',sub:'نصيبها من المساحة المزروعة بالبطاطا · 2026',unit:'% من المساحة',legend:'نصيب المحافظة من مساحة البطاطا، 2026:',
+ vals:{'SYR-HL':34,'SYR-HM':16,'SYR-DR':14},cut:[30,10],keys:['أكثر من 30%','10–20%'],nokey:'غير مفصّلة',empty:'لم تنشر الوزارة نصيب هذه المحافظة. المحافظات الأخرى مجتمعةً نحو 36% من المساحة.',
+ total:'في سوريا كلها نحو 38 ألف هكتار، وإنتاج تجاوز 970 ألف طن في 2026، مقابل 686 ألف طن في 2025.',
+ srcs:[['وزارة الزراعة لسانا، 25 تشرين الثاني 2026','https://sana.sy/reports/2644993/']]},
+I:{t:'أين تُزرع البندورة في سوريا؟',lead:'محافظتان وجدنا لهما أرقاماً منشورة لموسم البندورة. بقية المحافظات لم نوثّقها بعد.',sub:'زراعة البندورة',legend:'زراعة البندورة:',
+ cls:{'SYR-DR':0,'SYR-TA':0},keys:['محافظة رئيسية، بأرقام منشورة'],nokey:'لم نوثّقها بعد',empty:'لم نجد رقماً منشوراً لهذه المحافظة بعد. هذا لا يعني أنها لا تزرع البندورة.',
+ note:{'SYR-DR':'تقدير موسم 2026: نحو 431 ألف طن من العروتين، على نحو 4,700 هكتار (سانا، 14 أيلول 2026).','SYR-TA':'في البيوت المحمية: إنتاج متوقع نحو 320 ألف طن على 3,145 هكتاراً (مديرية الزراعة، نُشر في تموز 2026).'},
+ total:'الرقمان لنوعين مختلفين من الزراعة (حقلية في درعا، ومحمية في طرطوس) ولتقديرين في تاريخين مختلفين، فلا تجمعهما.',
+ srcs:[['درعا: سانا','https://sana.sy/governorates/daraa/2580931/'],['طرطوس: صحيفة الحرية عبر القامشلي','https://qamishly.com/2026/07/07/%D8%B7%D8%B1%D8%B7%D9%88%D8%B3-%D8%AA%D8%AA%D9%87%D9%8A%D8%A3-%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%B7%D9%85%D8%A7%D8%B7%D9%85-%D8%BA%D9%86%D9%8A-%D9%81%D9%87%D9%84-%D8%B3%D9%8A%D8%AD%D8%B8%D9%89/']]},
 Z:{t:'أين تُزرع الحمضيات في سوريا؟',lead:'المساحة المزروعة بالحمضيات في الساحل، حسب مديريات الزراعة، موسم 2025–2026.',sub:'المساحة المزروعة بالحمضيات · موسم 2025–2026',unit:'هكتار',legend:'المساحة المزروعة بالحمضيات (هكتار):',
  vals:{'SYR-LA':31000,'SYR-TA':9200},cut:[20000,5000],keys:['أكثر من 20 ألف','5–20 ألف'],nokey:'أقل من 1% من الإنتاج',empty:'المحافظات خارج الساحل تنتج أقل من 1% من الحمضيات، في حدائق منزلية.',
  note:{'SYR-LA':'فيها نحو 10.2 مليون شجرة، والإنتاج المتوقع نحو 440 ألف طن. اللاذقية وحدها 77% من زراعة الحمضيات.','SYR-TA':'فيها أكثر من 3.2 مليون شجرة مثمرة، والإنتاج المتوقع نحو 149,800 طن.'},
@@ -255,8 +275,11 @@ function pick(x){
   }else card(st[1],'محافظة '+x.ar,'');}
 }
 function setLevel(l){level=l;selId=null;document.getElementById('bD').setAttribute('aria-pressed',l==='D');document.getElementById('bG').setAttribute('aria-pressed',l==='G');draw();info.innerHTML='<p class="sub">اختر '+(l==='D'?'منطقة':'محافظة')+' على الخريطة.</p>'}
-const LAY=['O','R','V','P','W','C','N','S','F','M','B','K','H','T','A','J','E','X','Q','Y','Z'];
-function setLayer(l){layer=l;natSel=-1;const Nt=NAT[l],B=l==='B';const Tr=TREES[l];const H=CROPS[l]||Nt||Tr||(B?BAD:null);if(Nt||B||Tr){setNat(l,Nt,B,H);return}const C=CROPS[l];document.getElementById('h1').textContent=C?C.t:l==='O'?'أين ينمو السنديان في سوريا؟':'كم أمطرت سوريا هذا الموسم؟';document.getElementById('lead').textContent=C?C.lead:l==='O'?'خريطة لما وثّقته مصادرنا حتى الآن. اضغط على أي منطقة لترى ما نعرفه عنها.':'الأمطار منذ بداية الموسم مقارنةً بمعدّلها في كل منطقة. اضغط على منطقة لترى الأرقام.';selId=null;LAY.forEach(k=>document.getElementById('l'+k).setAttribute('aria-pressed',k===l));document.getElementById('legX').hidden=true;document.getElementById('bG').disabled=false;document.getElementById('legO').hidden=l!=='O';document.getElementById('legR').hidden=l!=='R';const lc=document.getElementById('legC');lc.hidden=!C;if(C)lc.innerHTML='<span style="width:100%">'+C.legend+'</span>'+C.keys.map((k,i)=>'<span><i class="kc'+i+'"></i>'+k+'</span>').join('')+'<span><i class="kx"></i>'+C.nokey+'</span>';document.getElementById('oakList').hidden=l!=='O';const bD=document.getElementById('bD');bD.disabled=!!C;if(C&&level!=='G'){level='G';bD.setAttribute('aria-pressed',false);document.getElementById('bG').setAttribute('aria-pressed',true)}draw();info.innerHTML='<p class="sub">'+(C?'اختر محافظة على الخريطة. أرقام هذه الخريطة متوفرة على مستوى المحافظات فقط.':'اختر '+(level==='D'?'منطقة':'محافظة')+' على الخريطة.')+'</p>'}
+const LAY=['O','R','V','P','W','C','N','S','F','M','B','K','H','T','A','J','E','X','Q','Y','Z','U','I'];
+const TABS=[...document.querySelectorAll('#tabs button')],GRPS=[...document.querySelectorAll('.layers .grp')];
+function showTab(n){TABS.forEach((t,i)=>t.setAttribute('aria-selected',i===n));GRPS.forEach((g,i)=>g.hidden=i!==n||i===0)}
+TABS.forEach((t,i)=>t.onclick=()=>{showTab(i);if(i===0)setLayer('R')});
+function setLayer(l){showTab(GRPS.indexOf(document.getElementById('l'+l).closest('.grp')));layer=l;natSel=-1;const Nt=NAT[l],B=l==='B';const Tr=TREES[l];const H=CROPS[l]||Nt||Tr||(B?BAD:null);if(Nt||B||Tr){setNat(l,Nt,B,H);return}const C=CROPS[l];document.getElementById('h1').textContent=C?C.t:l==='O'?'أين ينمو السنديان في سوريا؟':'كم أمطرت سوريا هذا الموسم؟';document.getElementById('lead').textContent=C?C.lead:l==='O'?'خريطة لما وثّقته مصادرنا حتى الآن. اضغط على أي منطقة لترى ما نعرفه عنها.':'الأمطار منذ بداية الموسم مقارنةً بمعدّلها في كل منطقة. اضغط على منطقة لترى الأرقام.';selId=null;LAY.forEach(k=>document.getElementById('l'+k).setAttribute('aria-pressed',k===l));document.getElementById('legX').hidden=true;document.getElementById('bG').disabled=false;document.getElementById('legO').hidden=l!=='O';document.getElementById('legR').hidden=l!=='R';const lc=document.getElementById('legC');lc.hidden=!C;if(C)lc.innerHTML='<span style="width:100%">'+C.legend+'</span>'+C.keys.map((k,i)=>'<span><i class="kc'+i+'"></i>'+k+'</span>').join('')+'<span><i class="kx"></i>'+C.nokey+'</span>';document.getElementById('oakList').hidden=l!=='O';const bD=document.getElementById('bD');bD.disabled=!!C;if(C&&level!=='G'){level='G';bD.setAttribute('aria-pressed',false);document.getElementById('bG').setAttribute('aria-pressed',true)}draw();info.innerHTML='<p class="sub">'+(C?'اختر محافظة على الخريطة. أرقام هذه الخريطة متوفرة على مستوى المحافظات فقط.':'اختر '+(level==='D'?'منطقة':'محافظة')+' على الخريطة.')+'</p>'}
 function setNat(l,Nt,B,H){document.getElementById('h1').textContent=H.t;document.getElementById('lead').textContent=H.lead;selId=null;LAY.forEach(k=>document.getElementById('l'+k).setAttribute('aria-pressed',k===l));['legO','legR','legC'].forEach(i=>document.getElementById(i).hidden=true);const lx=document.getElementById('legX');lx.hidden=false;lx.innerHTML=Nt?Nt.legend:TREES[l]?TLEG:BAD.legend;document.getElementById('oakList').hidden=true;const bD=document.getElementById('bD'),bG=document.getElementById('bG');bD.disabled=!!Nt;bG.disabled=B;level=B?'D':Nt?'G':level;bD.setAttribute('aria-pressed',level==='D');bG.setAttribute('aria-pressed',level==='G');draw();info.innerHTML='<p class="sub">'+(Nt?'اضغط على '+(l==='N'?'نهر':'علامة')+' على الخريطة.':TREES[l]?'اختر '+(level==='D'?'منطقة':'محافظة')+' على الخريطة.':'اختر منطقة على الخريطة. هذه الخريطة على مستوى المناطق فقط.')+'</p>'}
 LAY.forEach(k=>document.getElementById('l'+k).onclick=()=>setLayer(k));
 document.getElementById('bD').onclick=()=>setLevel('D');document.getElementById('bG').onclick=()=>setLevel('G');
